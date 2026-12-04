@@ -35,7 +35,7 @@ export async function POST(req: Request) {
       Accept: "application/json",
     };
 
-    const senderEmail = process.env.BREVO_SENDER_EMAIL?.trim() || "noreply@natalamesa.com.br";
+    const senderEmail = process.env.BREVO_SENDER_EMAIL?.trim() || "josecidofc19@gmail.com";
 
     const mailRes = await fetch(`${BREVO_API}/smtp/email`, {
       method: "POST",
