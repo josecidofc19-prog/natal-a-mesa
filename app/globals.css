@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-canvas: #f7f1e7; --bg-surface: #fffcf7; --bg-deep: #173d30;
+  --ink-primary: #161a18; --ink-muted: #555c58;
+  --accent-wine: #772c35; --accent-wine-hover: #5e2028;
+  --gold-dark: #9a7b46; --gold-light: #c6a46a;
+  --line: rgba(22, 26, 24, 0.12);
+  --font-serif: "Cormorant Garamond"; --font-sans: "DM Sans";
+}
+html { scroll-behavior: smooth; }
+body { background: var(--bg-canvas); color: var(--ink-primary); font-family: var(--font-sans), sans-serif; -webkit-font-smoothing: antialiased; }
+.serif { font-family: var(--font-serif), serif; }
+.label { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600; }
+.h-hero { font-size: clamp(3rem, 7vw, 6.5rem); line-height: 1; }
+.h-sec { font-size: clamp(2.2rem, 4.5vw, 4rem); line-height: 1.05; }
+.tnum { font-variant-numeric: tabular-nums; }
+@layer components {
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 1.25rem; font-size: 0.78rem; letter-spacing: 0.14em; font-weight: 600; text-transform: uppercase; border-radius: 2px; white-space: nowrap; transition: background-color .3s, color .3s, border-color .3s; }
+  @media (min-width: 640px) { .btn { padding: 0 1.75rem; } }
+}
+.btn-wine { background: var(--accent-wine); color: #fffcf7; }
+.btn-wine:hover { background: var(--accent-wine-hover); }
+.btn-ghost { border: 1px solid rgba(255,252,247,.7); color: #fffcf7; }
+.btn-ghost:hover { background: #fffcf7; color: var(--ink-primary); }
+.btn-line { border: 1px solid var(--ink-primary); }
+.btn-line:hover { background: var(--ink-primary); color: #fffcf7; }
+:focus-visible { outline: 2px solid var(--gold-dark); outline-offset: 3px; }
+.on-deep :focus-visible, .hero :focus-visible { outline-color: var(--gold-light); }
+.wrap { max-width: 88rem; margin: 0 auto; padding-left: clamp(1.25rem, 4vw, 3.5rem); padding-right: clamp(1.25rem, 4vw, 3.5rem); }
+.card-img { transition: transform 700ms ease-out; }
+.group:hover .card-img { transform: scale(1.03); }
+.reveal-count { opacity: 0; transform: translateY(6px); transition: all .5s; }
+.group:hover .reveal-count, .group:focus-visible .reveal-count { opacity: 1; transform: none; }
+@media (hover: none) { .reveal-count { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+@media print {
+  header, footer, .no-print, nav { display: none !important; }
+  body { background: #fff; }
+  .print-only { display: block !important; }
+}
+.print-only { display: none; }
